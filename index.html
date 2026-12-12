@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Круговорот воды в биосфере — 8 класс</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: #0a1628;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .presentation {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 40px 70px 90px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    animation: fade 0.6s ease;
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  #s1 { background: linear-gradient(135deg, #0c2d48 0%, #145da0 50%, #2e8bc0 100%); }
+  #s2 { background: linear-gradient(135deg, #1b2a41 0%, #324a5f 100%); }
+  #s3 { background: linear-gradient(135deg, #0b3d5c 0%, #1a6b8f 100%); }
+  #s4 { background: linear-gradient(135deg, #10243e 0%, #1f4e79 100%); }
+  #s5 { background: linear-gradient(135deg, #093a3e 0%, #0e6b6f 100%); }
+
+  h1 {
+    font-size: 3.2rem;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,.4);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    color: #7ee8fa;
+    margin-bottom: 30px;
+    text-shadow: 0 3px 15px rgba(0,0,0,.3);
+    border-left: 6px solid #4fc3f7;
+    padding-left: 18px;
+  }
+
+  h3 { font-size: 1.25rem; color: #b3e5fc; margin-bottom: 10px; }
+
+  p, li { font-size: 1.15rem; color: #e3f2fd; line-height: 1.6; }
+
+  .subtitle {
+    font-size: 1.4rem;
+    color: #b3e5fc;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .author {
+    font-size: 1rem;
+    color: #90caf9;
+    margin-top: 30px;
+    opacity: .8;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(126,232,250,.25);
+    border-radius: 16px;
+    padding: 20px 22px;
+    transition: transform .25s, background .25s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,.16);
+  }
+
+  .card .icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  ul.pretty { list-style: none; }
+  ul.pretty li {
+    padding-left: 32px;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  ul.pretty li::before {
+    content: '💧';
+    position: absolute;
+    left: 0;
+    font-size: 1rem;
+  }
+
+  .cycle-scheme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .cycle-step {
+    flex: 1;
+    min-width: 130px;
+    background: rgba(126,232,250,.13);
+    border: 2px solid rgba(126,232,250,.35);
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .cycle-step .num {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4fc3f7;
+    color: #06263a;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+  }
+
+  .cycle-step .emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .cycle-step span.txt { font-size: .95rem; color: #e3f2fd; }
+
+  .arrow {
+    font-size: 1.6rem;
+    color: #4fc3f7;
+    opacity: .7;
+  }
+
+  .title-wrap { text-align: center; }
+  .big-drop { font-size: 6rem; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-15px); }
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    z-index: 100;
+  }
+
+  .nav button {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(126,232,250,.4);
+    color: #e3f2fd;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav button:hover:not(:disabled) {
+    background: #4fc3f7;
+    color: #06263a;
+    transform: scale(1.1);
+  }
+
+  .nav button:disabled { opacity: .25; cursor: default; }
+
+  .counter {
+    color: #b3e5fc;
+    font-size: 1rem;
+    min-width: 55px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #4fc3f7, #7ee8fa);
+    transition: width .4s ease;
+    z-index: 100;
+    box-shadow: 0 0 12px #4fc3f7;
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 30px 25px 100px; }
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.6rem; }
+    p, li { font-size: 1rem; }
+    .cards { grid-template-columns: 1fr; }
+    .cycle-scheme { flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+    .big-drop { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="presentation">
+  <section class="slide active" id="s1">
+    <div class="title-wrap">
+      <span class="big-drop">💧</span>
+      <p class="subtitle">Биология • 8 класс</p>
+      <h1>Круговорот воды<br>в биосфере</h1>
+      <p style="font-size:1.2rem; color:#b3e5fc;">
+        Как одна капля путешествует по планете — и почему это важно для жизни
+      </p>
+      <p class="author">Нажмите → или используйте кнопки внизу</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s2">
+    <h2>Что такое круговорот воды?</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="icon">📖</span>
+        <h3>Определение</h3>
+        <p>Круговорот воды — это непрерывное перемещение воды между океаном, атмосферой и сушей под действием энергии Солнца.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🌍</span>
+        <h3>В биосфере</h3>
+        <p>Вода проходит через все оболочки Земли: гидросферу, атмосферу, литосферу и живые организмы.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🔄</span>
+        <h3>Непрерывность</h3>
+        <p>Запасы воды на планете не меняются уже миллионы лет — вода лишь переходит из одного состояния в другое.</p>
+      </div>
+      <div class="card">
+        <span class="icon">⚡</span>
+        <h3>Двигатель</h3>
+        <p>Главный источник энергии круговорота — Солнце. Оно испаряет воду с поверхности планеты.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s3">
+    <h2>Основные процессы</h2>
+    <div class="cycle-scheme">
+      <div class="cycle-step">
+        <span class="num">1</span>
+        <span class="emoji">☀️</span>
+        <span class="txt">Испарение</span>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="cycle-step">
+        <span class="num">2</span>
+        <span class="emoji">☁️</span>
+        <span class="txt">Конденсация</span>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="cycle-step">
+        <span class="num">3</span>
+        <span class="emoji">🌧️</span>
+        <span class="txt">Осадки</span>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="cycle-step">
+        <span class="num">4</span>
+        <span class="emoji">🏞️</span>
+        <span class="txt">Сток</span>
+      </div>
+    </div>
+    <ul class="pretty" style="margin-top:30px;">
+      <li><strong>Испарение</strong> — вода с поверхности океанов, рек и почвы превращается в пар под действием тепла.</li>
+      <li><strong>Конденсация</strong> — пар поднимается вверх, охлаждается и образует облака и туман.</li>
+      <li><strong>Осадки</strong> — вода возвращается на землю в виде дождя, снега или града.</li>
+      <li><strong>Сток</strong> — часть воды стекает в реки и океаны, часть просачивается в почву.</li>
+    </ul>
+  </section>
+
+  <section class="slide" id="s4">
+    <h2>Два вида круговорота</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="icon">🌊</span>
+        <h3>Большой (глобальный)</h3>
+        <p>Вода испаряется с поверхности <strong>океана</strong>, переносится ветром на сушу, выпадает осадками и через реки возвращается обратно в океан.</p>
+        <p style="margin-top:10px; color:#7ee8fa;">Охватывает всю планету 🌍</p>
+      </div>
+      <div class="card">
+        <span class="icon">🌿</span>
+        <h3>Малый (местный)</h3>
+        <p>Вода испаряется с поверхности <strong>суши или растений</strong> (транспирация), конденсируется и снова выпадает в виде осадков на том же месте.</p>
+        <p style="margin-top:10px; color:#7ee8fa;">Пример: влага над лесом 🌳</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px;">
+      <span class="icon">🌱</span>
+      <h3>Роль растений</h3>
+      <p>Леса испаряют огромное количество влаги через листья — благодаря этому поддерживается влажность воздуха и выпадают дожди. Вырубка лесов нарушает круговорот воды!</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s5">
+    <h2>Значение круговорота воды</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="icon">💧</span>
+        <h3>Пресная вода</h3>
+        <p>Круговорот обеспечивает постоянное обновление запасов пресной воды, необходимой всему живому.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🌡️</span>
+        <h3>Климат</h3>
+        <p>Вода регулирует температуру на планете: переносит тепло от тёплых регионов к холодным.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🧬</span>
+        <h3>Жизнь</h3>
+        <p>Все живые организмы на 60–90 % состоят из воды. Без круговорота жизнь на Земле была бы невозможна.</p>
+      </div>
+      <div class="card">
+        <span class="icon">⚠️</span>
+        <h3>Беречь воду!</h3>
+        <p>Загрязнение водоёмов и атмосферы нарушает круговорот. Каждый может беречь воду и природу!</p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:30px; font-size:1.15rem; color:#7ee8fa;">
+      ✨ «Вода — это жизнь. Берегите каждую каплю!» ✨
+    </p>
+  </section>
+</div>
+
+<div class="nav">
+  <button id="prev" title="Назад">‹</button>
+  <span class="counter"><span id="cur">1</span> / 5</span>
+  <button id="next" title="Вперёд">›</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const counter = document.getElementById('cur');
+  const progress = document.getElementById('progress');
+  let index = 0;
+
+  function show(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === index));
+    counter.textContent = index + 1;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === slides.length - 1;
+    progress.style.width = ((index + 1) / slides.length * 100) + '%';
+  }
+
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(index + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp') show(index - 1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+  });
+
+  let startX = null;
+  document.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  show(0);
+</script>
+
+</body>
+                               </html>
